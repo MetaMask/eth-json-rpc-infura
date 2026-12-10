@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
-- **BREAKING:** Require Node.js `^22.14.0 || ^24 || ^26`, dropping support for Node 18 and 20 ([#141](https://github.com/MetaMask/eth-json-rpc-infura/pull/141))
+- **BREAKING:** Require Node ^22.14.0, 24.x, or 26.x, dropping support for 18 and 20 ([#141](https://github.com/MetaMask/eth-json-rpc-infura/pull/141))
 
 ### Removed
 - **BREAKING:** Remove `createProvider` and the `@metamask/eth-json-rpc-provider` dependency
