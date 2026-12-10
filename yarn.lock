@@ -1465,17 +1465,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@metamask/base-controller@npm:^8.4.0":
-  version: 8.4.0
-  resolution: "@metamask/base-controller@npm:8.4.0"
-  dependencies:
-    "@metamask/messenger": "npm:^0.3.0"
-    "@metamask/utils": "npm:^11.8.0"
-    immer: "npm:^9.0.6"
-  checksum: 10/1be56bb5c86be8332c2d00e890e7fb4305d4fd1504ed4be7cad8bfa4cce76dc80e78f6706bbad79a45700ef4aa53d3fe0e219e36798244c1f7dfc6ab0a1393f7
-  languageName: node
-  linkType: hard
-
 "@metamask/browser-passworder@npm:^6.0.0":
   version: 6.0.0
   resolution: "@metamask/browser-passworder@npm:6.0.0"
@@ -1549,15 +1538,6 @@ __metadata:
   version: 1.1.2
   resolution: "@metamask/cryptography@npm:1.1.2"
   checksum: 10/567ab4d7a27bbf1be129a120bd0d6d1dfc1677ddc36c2e81c259bebd7824b493fbb67127b585d57f94d98463daa7f7a43296db8ff2d9ed85f440ecc7e9c83dc9
-  languageName: node
-  linkType: hard
-
-"@metamask/error-reporting-service@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "@metamask/error-reporting-service@npm:2.1.0"
-  dependencies:
-    "@metamask/base-controller": "npm:^8.4.0"
-  checksum: 10/80c42db81fc75371103b5e6b7ebf115150938d5e9f4c25354c85bfb7f09170c6ce4e775a76c2869a2169ddb389315fb72ad736cfe54efb59a87d056e4b41afad
   languageName: node
   linkType: hard
 
@@ -1659,7 +1639,6 @@ __metadata:
     "@jest/globals": "npm:^29.7.0"
     "@lavamoat/allow-scripts": "npm:^2.3.1"
     "@metamask/auto-changelog": "npm:^2.6.0"
-    "@metamask/error-reporting-service": "npm:^2.1.0"
     "@metamask/eslint-config": "npm:^12.2.0"
     "@metamask/eslint-config-jest": "npm:^12.1.0"
     "@metamask/eslint-config-nodejs": "npm:^12.1.0"
@@ -1934,13 +1913,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@metamask/messenger@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "@metamask/messenger@npm:0.3.0"
-  checksum: 10/84e9f4193646d749c7260a4958b13974b3c8738cc2e414116279ed31734e1edba687ff56ddbfdb75033bce30aaa9eeb7c391bccb87a66dbc99a902882271f673
-  languageName: node
-  linkType: hard
-
 "@metamask/messenger@npm:^3.0.0":
   version: 3.0.0
   resolution: "@metamask/messenger@npm:3.0.0"
@@ -2093,7 +2065,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@metamask/utils@npm:^11.0.1, @metamask/utils@npm:^11.8.0":
+"@metamask/utils@npm:^11.0.1":
   version: 11.8.0
   resolution: "@metamask/utils@npm:11.8.0"
   dependencies:
