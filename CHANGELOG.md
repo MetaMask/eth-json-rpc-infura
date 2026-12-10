@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 - **BREAKING:** Require Node ^22.14.0, 24.x, or 26.x, dropping support for 18 and 20 ([#141](https://github.com/MetaMask/eth-json-rpc-infura/pull/141))
+- **BREAKING:** Bump `@metamask/json-rpc-engine` from `^10.1.0` to `^11.0.0` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
+  - This version is ESM-only. This package now also ships as ESM and can still be loaded from CommonJS via `require(esm)` in Node.js 22+.
+- Bump `@metamask/utils` from `^11.0.1` to `^11.12.0` and `@metamask/rpc-errors` from `^7.0.2` to `^7.0.3` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
 
 ### Removed
 - **BREAKING:** Remove `createProvider` and the `@metamask/eth-json-rpc-provider` dependency
