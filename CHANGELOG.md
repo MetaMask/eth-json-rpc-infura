@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - Add `package.json` as an export ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
-  - You can use the following to import it: `import packageJson from "@metamask/eth-json-rpc-infura/package.json" with { type: 'json' }`
+  - For instance, you can use the following to import it: `import packageJson from "@metamask/eth-json-rpc-infura/package.json"`
 
 ### Changed
 - **BREAKING:** Require Node ^22.14.0, 24.x, or 26.x, dropping support for 18 and 20 ([#141](https://github.com/MetaMask/eth-json-rpc-infura/pull/141))
