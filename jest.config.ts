@@ -3,7 +3,9 @@
  * https://jestjs.io/docs/configuration
  */
 
-const config = {
+import type { Config } from 'jest';
+
+const config: Config = {
   // Indicates whether the coverage information should be collected while executing the test
   collectCoverage: true,
 

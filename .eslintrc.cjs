@@ -17,13 +17,6 @@ module.exports = {
     },
 
     {
-      files: ['*.js'],
-      parserOptions: {
-        sourceType: 'module',
-      },
-    },
-
-    {
       files: ['*.ts'],
       extends: ['@metamask/eslint-config-typescript'],
     },
