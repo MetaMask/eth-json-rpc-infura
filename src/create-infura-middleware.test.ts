@@ -52,16 +52,16 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
     const engine = new JsonRpcEngine();
     engine.push(middleware);
+    const request = {
+      id: 1,
+      jsonrpc: '2.0' as const,
+      method: 'eth_chainId',
+      params: [],
+    };
     // @ts-expect-error This isn't a "proper" request as it includes `origin`,
     // but that's intentional.
     // oxlint-disable-next-line typescript/await-thenable
-    await engine.handle({
-      id: 1,
-      jsonrpc: '2.0',
-      method: 'eth_chainId',
-      params: [],
-      origin: 'somedapp.com',
-    });
+    await engine.handle({ ...request, origin: 'somedapp.com' });
 
     expect(requestSpy).toHaveBeenCalledWith(
       {
@@ -95,16 +95,16 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
     const engine = new JsonRpcEngine();
     engine.push(middleware);
+    const request = {
+      id: 1,
+      jsonrpc: '2.0' as const,
+      method: 'eth_chainId',
+      params: [],
+    };
     // @ts-expect-error This isn't a "proper" request as it includes `origin`,
     // but that's intentional.
     // oxlint-disable-next-line typescript/await-thenable
-    await engine.handle({
-      id: 1,
-      jsonrpc: '2.0',
-      method: 'eth_chainId',
-      params: [],
-      origin: 'somedapp.com',
-    });
+    await engine.handle({ ...request, origin: 'somedapp.com' });
 
     expect(requestSpy).toHaveBeenCalledWith(
       {
@@ -321,30 +321,21 @@ describe('createInfuraMiddleware (given an RPC endpoint)', () => {
   it('throws when headers is null', () => {
     expect(() =>
       // @ts-expect-error Intentionally passing invalid options.
-      createInfuraMiddleware({
-        projectId: 'foo',
-        headers: null,
-      }),
+      createInfuraMiddleware({ projectId: 'foo', headers: null }),
     ).toThrow(/Invalid value for 'headers'/u);
   });
 
   it('throws when headers is an empty string', () => {
     expect(() =>
       // @ts-expect-error Intentionally passing invalid options.
-      createInfuraMiddleware({
-        projectId: 'foo',
-        headers: '',
-      }),
+      createInfuraMiddleware({ projectId: 'foo', headers: '' }),
     ).toThrow(/Invalid value for 'headers'/u);
   });
 
   it('throws when headers is not an object', () => {
     expect(() =>
       // @ts-expect-error Intentionally passing invalid options.
-      createInfuraMiddleware({
-        projectId: 'foo',
-        headers: 42,
-      }),
+      createInfuraMiddleware({ projectId: 'foo', headers: 42 }),
     ).toThrow(/Invalid value for 'headers'/u);
   });
 });
