@@ -210,7 +210,7 @@ export function createInfuraMiddlewareWithoutRpcService({
         await performFetch(network, projectId, headers, req, res, source);
         // request was successful
         break;
-      } catch (error: unknown) {
+      } catch (error) {
         // an error was caught while performing the request
         // if not retriable, resolve with the encountered error
         if (!isRetriableError(error)) {

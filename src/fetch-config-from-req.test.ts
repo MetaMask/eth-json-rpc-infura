@@ -18,7 +18,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body) as unknown,
+      body: JSON.parse(fetchParams.body),
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -52,7 +52,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body) as unknown,
+      body: JSON.parse(fetchParams.body),
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -88,7 +88,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body) as unknown,
+      body: JSON.parse(fetchParams.body),
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -125,7 +125,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body) as unknown,
+      body: JSON.parse(fetchParams.body),
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -160,7 +160,7 @@ describe('fetchConfigFromReq', () => {
       projectId: 'abcdef1234567890',
     });
     const decodedFetchParams = Object.assign({}, fetchParams, {
-      body: JSON.parse(fetchParams.body) as unknown,
+      body: JSON.parse(fetchParams.body),
     });
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
