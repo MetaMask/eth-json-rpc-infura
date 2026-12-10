@@ -1,6 +1,8 @@
-import { describe, expect, it } from '@jest/globals';
+import type { JsonRpcParams } from '@metamask/utils';
+import { describe, expect, it } from 'vitest';
 
 import { fetchConfigFromReq } from './fetch-config-from-req.js';
+import type { ExtendedJsonRpcRequest } from './types.js';
 
 describe('fetchConfigFromReq', () => {
   it('builds the URL and params for an Infura request based on the given network, JSON-RPC request, and project ID', () => {
@@ -16,7 +18,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body),
+      body: JSON.parse(fetchParams.body) as unknown,
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -50,7 +52,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body),
+      body: JSON.parse(fetchParams.body) as unknown,
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -86,7 +88,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body),
+      body: JSON.parse(fetchParams.body) as unknown,
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -123,7 +125,7 @@ describe('fetchConfigFromReq', () => {
     });
     const decodedFetchParams = {
       ...fetchParams,
-      body: JSON.parse(fetchParams.body),
+      body: JSON.parse(fetchParams.body) as unknown,
     };
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');
@@ -154,11 +156,11 @@ describe('fetchConfigFromReq', () => {
         params: ['0x482103', true],
         foo: 'bar',
         baz: 'qux',
-      } as any,
+      } as unknown as ExtendedJsonRpcRequest<JsonRpcParams>,
       projectId: 'abcdef1234567890',
     });
     const decodedFetchParams = Object.assign({}, fetchParams, {
-      body: JSON.parse(fetchParams.body),
+      body: JSON.parse(fetchParams.body) as unknown,
     });
 
     expect(fetchUrl).toBe('https://mainnet.infura.io/v3/abcdef1234567890');

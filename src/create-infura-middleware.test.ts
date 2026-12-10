@@ -1,14 +1,20 @@
-import { describe, expect, it, jest } from '@jest/globals';
 import { JsonRpcEngine } from '@metamask/json-rpc-engine';
-import type { Json, JsonRpcParams, JsonRpcRequest } from '@metamask/utils';
+import type {
+  Json,
+  JsonRpcParams,
+  JsonRpcRequest,
+  JsonRpcResponse,
+} from '@metamask/utils';
+import { describe, expect, it, vi } from 'vitest';
 
 import { createInfuraMiddleware } from './create-infura-middleware.js';
+import type { CreateInfuraMiddlewareOptions } from './create-infura-middleware.js';
 import type { AbstractRpcServiceLike } from './types.js';
 
 describe('createInfuraMiddleware (given an RPC service)', () => {
   it('calls the RPC service with the correct request headers and body when no `source` option given', async () => {
     const rpcService = buildRpcService();
-    const requestSpy = jest.spyOn(rpcService, 'request');
+    const requestSpy = vi.spyOn(rpcService, 'request');
     const middleware = createInfuraMiddleware({
       rpcService,
     });
@@ -37,7 +43,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
   it('includes the `origin` from the given request in the request headers under the given `source`', async () => {
     const rpcService = buildRpcService();
-    const requestSpy = jest.spyOn(rpcService, 'request');
+    const requestSpy = vi.spyOn(rpcService, 'request');
     const middleware = createInfuraMiddleware({
       rpcService,
       options: {
@@ -47,16 +53,16 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
     const engine = new JsonRpcEngine();
     engine.push(middleware);
-    // @ts-expect-error This isn't a "proper" request as it includes `origin`,
-    // but that's intentional.
-    // eslint-disable-next-line @typescript-eslint/await-thenable
-    await engine.handle({
+    // This isn't a "proper" request as it includes `origin`, but that's
+    // intentional.
+    const request = {
       id: 1,
-      jsonrpc: '2.0',
+      jsonrpc: '2.0' as const,
       method: 'eth_chainId',
       params: [],
       origin: 'somedapp.com',
-    });
+    };
+    await engine.handle(request);
 
     expect(requestSpy).toHaveBeenCalledWith(
       {
@@ -75,7 +81,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
   it('includes provided extra request headers in the request, not allowing Infura-Source to be overwritten', async () => {
     const rpcService = buildRpcService();
-    const requestSpy = jest.spyOn(rpcService, 'request');
+    const requestSpy = vi.spyOn(rpcService, 'request');
     const middleware = createInfuraMiddleware({
       rpcService,
       options: {
@@ -90,16 +96,16 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
     const engine = new JsonRpcEngine();
     engine.push(middleware);
-    // @ts-expect-error This isn't a "proper" request as it includes `origin`,
-    // but that's intentional.
-    // eslint-disable-next-line @typescript-eslint/await-thenable
-    await engine.handle({
+    // This isn't a "proper" request as it includes `origin`, but that's
+    // intentional.
+    const request = {
       id: 1,
-      jsonrpc: '2.0',
+      jsonrpc: '2.0' as const,
       method: 'eth_chainId',
       params: [],
       origin: 'somedapp.com',
-    });
+    };
+    await engine.handle(request);
 
     expect(requestSpy).toHaveBeenCalledWith(
       {
@@ -121,7 +127,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
   describe('if the response from the service does not contain an `error` field', () => {
     it('returns a successful JSON-RPC response containing the value of the `result` field', async () => {
       const rpcService = buildRpcService();
-      jest.spyOn(rpcService, 'request').mockResolvedValue({
+      vi.spyOn(rpcService, 'request').mockResolvedValue({
         id: 1,
         jsonrpc: '2.0',
         result: 'the result',
@@ -151,7 +157,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
   describe('if the response from the service contains an `error` field with a standard JSON-RPC error object', () => {
     it('returns an unsuccessful JSON-RPC response containing the error', async () => {
       const rpcService = buildRpcService();
-      jest.spyOn(rpcService, 'request').mockResolvedValue({
+      vi.spyOn(rpcService, 'request').mockResolvedValue({
         id: 1,
         jsonrpc: '2.0',
         error: {
@@ -186,7 +192,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
   describe('if the response from the service contains an `error` field with a non-standard JSON-RPC error object', () => {
     it('returns an unsuccessful JSON-RPC response containing the error, wrapped in an "internal" error (but preserving the original message)', async () => {
       const rpcService = buildRpcService();
-      jest.spyOn(rpcService, 'request').mockResolvedValue({
+      vi.spyOn(rpcService, 'request').mockResolvedValue({
         id: 1,
         jsonrpc: '2.0',
         error: {
@@ -241,7 +247,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
   describe('if the request to the service throws', () => {
     it('returns an unsuccessful JSON-RPC response containing the error', async () => {
       const rpcService = buildRpcService();
-      jest.spyOn(rpcService, 'request').mockRejectedValue(new Error('oops'));
+      vi.spyOn(rpcService, 'request').mockRejectedValue(new Error('oops'));
       const middleware = createInfuraMiddleware({
         rpcService,
       });
@@ -263,7 +269,7 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
           data: {
             cause: {
               message: 'oops',
-              stack: expect.stringContaining('Error: oops'),
+              stack: expect.stringContaining('Error: oops') as string,
             },
           },
         },
@@ -274,20 +280,24 @@ describe('createInfuraMiddleware (given an RPC service)', () => {
 
 describe('createInfuraMiddleware (given an RPC endpoint)', () => {
   it('throws when an empty set of options is given', () => {
-    expect(() => createInfuraMiddleware({} as any)).toThrow(
-      /Invalid value for 'projectId'/u,
-    );
+    expect(() =>
+      createInfuraMiddleware({} as unknown as CreateInfuraMiddlewareOptions),
+    ).toThrow(/Invalid value for 'projectId'/u);
   });
 
   it('throws when the projectId is null', () => {
-    expect(() => createInfuraMiddleware({ projectId: null } as any)).toThrow(
-      /Invalid value for 'projectId'/u,
-    );
+    expect(() =>
+      createInfuraMiddleware({
+        projectId: null,
+      } as unknown as CreateInfuraMiddlewareOptions),
+    ).toThrow(/Invalid value for 'projectId'/u);
   });
 
   it('throws when the projectId is undefined', () => {
     expect(() =>
-      createInfuraMiddleware({ projectId: undefined } as any),
+      createInfuraMiddleware({
+        projectId: undefined,
+      } as unknown as CreateInfuraMiddlewareOptions),
     ).toThrow(/Invalid value for 'projectId'/u);
   });
 
@@ -298,26 +308,37 @@ describe('createInfuraMiddleware (given an RPC endpoint)', () => {
   });
 
   it('throws when the projectId is not a string', () => {
-    expect(() => createInfuraMiddleware({ projectId: 42 } as any)).toThrow(
-      /Invalid value for 'projectId'/u,
-    );
+    expect(() =>
+      createInfuraMiddleware({
+        projectId: 42,
+      } as unknown as CreateInfuraMiddlewareOptions),
+    ).toThrow(/Invalid value for 'projectId'/u);
   });
 
   it('throws when headers is null', () => {
     expect(() =>
-      createInfuraMiddleware({ projectId: 'foo', headers: null } as any),
+      createInfuraMiddleware({
+        projectId: 'foo',
+        headers: null,
+      } as unknown as CreateInfuraMiddlewareOptions),
     ).toThrow(/Invalid value for 'headers'/u);
   });
 
   it('throws when headers is an empty string', () => {
     expect(() =>
-      createInfuraMiddleware({ projectId: 'foo', headers: '' } as any),
+      createInfuraMiddleware({
+        projectId: 'foo',
+        headers: '',
+      } as unknown as CreateInfuraMiddlewareOptions),
     ).toThrow(/Invalid value for 'headers'/u);
   });
 
   it('throws when headers is not an object', () => {
     expect(() =>
-      createInfuraMiddleware({ projectId: 'foo', headers: 42 } as any),
+      createInfuraMiddleware({
+        projectId: 'foo',
+        headers: 42,
+      } as unknown as CreateInfuraMiddlewareOptions),
     ).toThrow(/Invalid value for 'headers'/u);
   });
 });
@@ -331,7 +352,7 @@ function buildRpcService(): AbstractRpcServiceLike {
     async request<Params extends JsonRpcParams, Result extends Json>(
       jsonRpcRequest: JsonRpcRequest<Params>,
       _fetchOptions?: RequestInit,
-    ) {
+    ): Promise<JsonRpcResponse<Result | null>> {
       return {
         id: jsonRpcRequest.id,
         jsonrpc: jsonRpcRequest.jsonrpc,
