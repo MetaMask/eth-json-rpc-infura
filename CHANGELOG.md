@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **BREAKING:** Require Node.js `^22.14.0 || ^24 || ^26`, dropping support for Node 18 and 20 ([#141](https://github.com/MetaMask/eth-json-rpc-infura/pull/141))
+
 ### Removed
 - **BREAKING:** Remove `createProvider` and the `@metamask/eth-json-rpc-provider` dependency
   - Use `createInfuraMiddleware` with your own `JsonRpcEngine` instead.
