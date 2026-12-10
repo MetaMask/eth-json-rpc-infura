@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING:** Bump TypeScript target to ES2022 ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
   - This package now ships ES2022 code, requiring a compatible modern environment or bundler configuration to consume.
 - Bump `@metamask/json-rpc-engine` from `^10.1.0` to `^11.0.0` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
-- Bump `@metamask/utils` from `^11.0.1` to `^11.12.0` and `@metamask/rpc-errors` from `^7.0.2` to `^7.0.3` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
+- Bump `@metamask/rpc-errors` from `^7.0.2` to `^7.0.3` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
+- Bump `@metamask/utils` from `^11.0.1` to `^11.12.0` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
 
 ### Removed
 - **BREAKING:** Remove `createProvider` and the `@metamask/eth-json-rpc-provider` dependency
