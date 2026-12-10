@@ -1,7 +1,7 @@
 import type { AbstractRpcService } from '@metamask/network-controller';
 import { expectAssignable } from 'tsd';
 
-import type { AbstractRpcServiceLike } from './types';
+import type { AbstractRpcServiceLike } from './types.js';
 
 // Confirm that the `AbstractRpcServiceLike` type in this repo is compatible
 // with the type of the `request` method from `AbstractRpcService` in

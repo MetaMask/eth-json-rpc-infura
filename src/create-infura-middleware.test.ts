@@ -1,8 +1,9 @@
+import { describe, expect, it, jest } from '@jest/globals';
 import { JsonRpcEngine } from '@metamask/json-rpc-engine';
 import type { Json, JsonRpcParams, JsonRpcRequest } from '@metamask/utils';
 
-import { createInfuraMiddleware } from '.';
-import type { AbstractRpcServiceLike } from './types';
+import { createInfuraMiddleware } from './create-infura-middleware.js';
+import type { AbstractRpcServiceLike } from './types.js';
 
 describe('createInfuraMiddleware (given an RPC service)', () => {
   it('calls the RPC service with the correct request headers and body when no `source` option given', async () => {
