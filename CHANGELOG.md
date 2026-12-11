@@ -32,8 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **BREAKING:** Remove `createProvider` and the `@metamask/eth-json-rpc-provider` dependency ([#132](https://github.com/MetaMask/eth-json-rpc-infura/pull/132))
+- **BREAKING:** Remove `createProvider` ([#132](https://github.com/MetaMask/eth-json-rpc-infura/pull/132))
   - Use `createInfuraMiddleware` with your own `JsonRpcEngine` instead.
+  - This also removes `@metamask/eth-json-rpc-provider` as a dependency.
 - **BREAKING:** Remove `aurora-mainnet` and `aurora-testnet` from `InfuraJsonRpcSupportedNetwork` ([#98](https://github.com/MetaMask/eth-json-rpc-infura/pull/98))
   - Infura no longer supports Aurora.
 
