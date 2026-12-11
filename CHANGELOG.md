@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - This package is now ESM-only, but can still be used in CommonJS projects via require(esm) in modern Node.js versions (22+), or dynamic imports in older Node.js versions.
 - **BREAKING:** Bump TypeScript target to ES2022 ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
   - This package now ships ES2022 code, requiring a compatible modern environment or bundler configuration to consume.
-- Bump `@metamask/json-rpc-engine` from `^10.1.0` to `^11.0.0` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
+- Bump `@metamask/json-rpc-engine` from `^10.1.0` to `^11.1.0` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133), [#155](https://github.com/MetaMask/eth-json-rpc-infura/pull/155))
 - Bump `@metamask/rpc-errors` from `^7.0.2` to `^7.0.3` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
 - Bump `@metamask/utils` from `^11.0.1` to `^12.1.0` ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133), [#155](https://github.com/MetaMask/eth-json-rpc-infura/pull/155))
 - **BREAKING:** Build with TypeScript 6 ([#137](https://github.com/MetaMask/eth-json-rpc-infura/pull/137))
