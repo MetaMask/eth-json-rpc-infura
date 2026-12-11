@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.0.0]
+
 ### Added
 
 - Add `package.json` as an export ([#133](https://github.com/MetaMask/eth-json-rpc-infura/pull/133))
@@ -32,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **BREAKING:** Remove `createProvider` and the `@metamask/eth-json-rpc-provider` dependency ([#132](https://github.com/MetaMask/eth-json-rpc-infura/pull/132))
   - Use `createInfuraMiddleware` with your own `JsonRpcEngine` instead.
+- **BREAKING:** Remove `aurora-mainnet` and `aurora-testnet` from `InfuraJsonRpcSupportedNetwork` ([#98](https://github.com/MetaMask/eth-json-rpc-infura/pull/98))
+  - Infura is deprecating Aurora support.
 
 ## [10.3.0]
 
@@ -204,7 +208,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use `eth-rpc-errors@3.0.0` ([#28](https://github.com/MetaMask/eth-json-rpc-infura/pull/28))
 - Use `eth-json-rpc-middleware@4.4.1` ([#15](https://github.com/MetaMask/eth-json-rpc-infura/pull/15))
 
-[Unreleased]: https://github.com/MetaMask/eth-json-rpc-infura/compare/v10.3.0...HEAD
+[Unreleased]: https://github.com/MetaMask/eth-json-rpc-infura/compare/v11.0.0...HEAD
+[11.0.0]: https://github.com/MetaMask/eth-json-rpc-infura/compare/v10.3.0...v11.0.0
 [10.3.0]: https://github.com/MetaMask/eth-json-rpc-infura/compare/v10.2.0...v10.3.0
 [10.2.0]: https://github.com/MetaMask/eth-json-rpc-infura/compare/v10.1.1...v10.2.0
 [10.1.1]: https://github.com/MetaMask/eth-json-rpc-infura/compare/v10.1.0...v10.1.1
