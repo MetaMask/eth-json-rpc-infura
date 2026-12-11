@@ -39,10 +39,9 @@
     "test:watch": "vitest --watch",
     "lint:oxlint": "oxlint .",
     "lint:constraints": "yarn constraints",
-    "lint:dependencies": "yarn lint:dependencies:depcheck && yarn lint:dependencies:dedupe --check",
-    "lint:dependencies:depcheck": "depcheck",
+    "lint:dependencies": "knip --dependencies && yarn lint:dependencies:dedupe --check",
     "lint:dependencies:dedupe": "yarn dedupe",
-    "lint:dependencies:fix": "yarn lint:dependencies:depcheck && yarn lint:dependencies:dedupe",
+    "lint:dependencies:fix": "knip --dependencies && yarn lint:dependencies:dedupe",
     "build:docs": "typedoc"
   },
   "dependencies": {
@@ -63,8 +62,8 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-istanbul": "^5.1.2",
     "@yarnpkg/types": "^4.0.1",
-    "depcheck": "^1.4.3",
     "eslint-plugin-n": "^18.6.0",
+    "knip": "^6.51.1",
     "oxfmt": "^0.72.0",
     "oxlint": "^1.85.0",
     "oxlint-tsgolint": "^7.0.2002",
