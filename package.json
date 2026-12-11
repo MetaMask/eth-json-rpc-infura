@@ -94,7 +94,7 @@
     "lint:changelog": "lavamoat/scripts.lint.json",
     "lint:constraints": "lavamoat/scripts.yarn.json",
     "lint:dependencies": "lavamoat/scripts.yarn.json",
-    "lint:dependencies:knip": "lavamoat/scripts.lint.json",
+    "lint:dependencies:knip": "lavamoat/scripts.test.json",
     "lint:dependencies:fix": "lavamoat/scripts.yarn.json",
     "lint:dependencies:dedupe": "lavamoat/scripts.yarn.json",
     "lint:oxlint": "lavamoat/scripts.lint.json",
